@@ -1,19 +1,28 @@
+# ── Stage 1: Build ─────────────────────────────────────────────────────────────
 FROM node:22-alpine AS builder
 WORKDIR /app
+
+# Install deps (npm install regenerates lock file, --legacy-peer-deps handles
+# TanStack peer conflicts)
 COPY package*.json ./
 RUN npm install --legacy-peer-deps
-COPY . .
-RUN npm run build
 
+# Copy full source — vite.config.ts imports from scripts/ at build time
+COPY . .
+
+# Build with node-server Nitro preset instead of vercel.
+# Output lands in .output/server/index.mjs (plain Node HTTP server).
+ENV NITRO_PRESET=node-server
+RUN npx vite build
+
+# ── Stage 2: Run ───────────────────────────────────────────────────────────────
 FROM node:22-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8080
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/server ./server
-COPY --from=builder /app/scripts ./scripts
-COPY --from=builder /app/migrations ./migrations
-COPY --from=builder /app/package*.json ./
-RUN npm install --omit=dev --legacy-peer-deps
+
+# Nitro node-server output is fully self-contained in .output/
+COPY --from=builder /app/.output ./.output
+
 EXPOSE 8080
-CMD ["node", "scripts/with-app-env.mjs", "node", "server/index.mjs"]
+CMD ["node", ".output/server/index.mjs"]
