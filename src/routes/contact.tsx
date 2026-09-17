@@ -107,7 +107,7 @@ function ContactPage() {
                   Operations
                 </dt>
                 <dd className="mt-1 text-sm text-foreground">
-                  {company.city}, {company.region}
+                  {company.city} {company.region}
                 </dd>
               </div>
               <div>
