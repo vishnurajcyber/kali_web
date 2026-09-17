@@ -71,8 +71,7 @@ function Ags3Page() {
             New launch 
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-[var(--tracking-display)] sm:text-6xl md:text-7xl">
-            AGS3
-            The  AI-automated BPO system.
+            AGS3 <br /> The AI-Automated BPO system
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Specialist agents handle the work. Humans take the exceptions.
