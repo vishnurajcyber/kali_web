@@ -68,10 +68,11 @@ function Ags3Page() {
         />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <p className="font-mono text-xs uppercase tracking-[var(--tracking-label)] text-accent">
-            First product
+            New launch 
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-[var(--tracking-display)] sm:text-6xl md:text-7xl">
-            AGS3 — the AI-automated BPO system.
+            AGS3
+            The  AI-automated BPO system.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Specialist agents handle the work. Humans take the exceptions.
