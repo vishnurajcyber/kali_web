@@ -22,14 +22,13 @@ function AboutPage() {
       <section className="border-b border-border">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <p className="font-mono text-xs uppercase tracking-[var(--tracking-label)] text-accent">
-            Company
+            AGS
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-[var(--tracking-display)] sm:text-6xl">
-            Named for the age we actually operate in.
+            AI AUTOMATED Operation Management system.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Legacy BPO is labour arbitrage with a headset. Kaliyugaa builds
-            the system that takes the volume, keeps people on the exceptions,
+            Kaliyugaa builds the system that takes the volume, keeps people on the exceptions,
             and treats every contact as a sample of the market.
           </p>
         </div>
@@ -57,8 +56,7 @@ function AboutPage() {
           </div>
           <div className="space-y-5 text-base leading-relaxed text-muted-foreground lg:col-span-7">
             <p>
-              We started in Bengaluru because that is where the world already
-              runs its customer operations — and where those operations are
+              The world already runs its customer operations — and where those operations are
               under the most pressure to do more than add seats.
             </p>
             <p>
