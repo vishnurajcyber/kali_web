@@ -19,7 +19,7 @@ export function SiteFooter() {
             non-voice — steered by the feedback the floor already produces.
           </p>
           <p className="mt-6 font-mono text-xs uppercase tracking-[var(--tracking-label)] text-subtle">
-            {company.city}, {company.region}
+            {company.city} {company.region}
           </p>
         </div>
         <div className="md:col-span-3">
