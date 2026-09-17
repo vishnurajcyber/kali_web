@@ -1,13 +1,12 @@
 export const company = {
-  name: "Kaliyugaa",
-  product: "AGS3",
+  name: "Kaliyugaa AGS",
+  product: "AI-Company",
   productLong: "Kaliyugaa AGS3",
-  tagline: "The operating system for modern BPO.",
-  lede: "Specialist agents handle customer care, tech support, voice and non-voice work. Live feedback then steers the floor — quality, staffing, and the next playbook.",
-  email: "briefings@kaliyugaa.com",
+  tagline: " Operations Automation system ",
+  lede: "Specialist handling of customer care, tech support, voice and non-voice work. Live feedback then steers the floor — quality, staffing, and the next playbook.",
+  email: "co@kaliyugaa.com & cto@kaliyugaa.in",
   phone: "+91 80 6535 5109",
   phoneHref: "+918065355109",
-  city: "Bengaluru",
   region: "India",
 } as const;
 
