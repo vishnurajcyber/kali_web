@@ -28,7 +28,7 @@ export function PageHero() {
         </p>
         <h1 className="rise-in rise-in-1 mt-5 max-w-3xl font-display text-5xl leading-[1.05] tracking-[var(--tracking-display)] text-foreground sm:text-6xl md:text-7xl">
           The operating system
-          <br className="hidden sm:block" /> for modern BPO.
+          <br className="hidden sm:block" /> of modern Automation.
         </h1>
         <p className="rise-in rise-in-2 mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {company.lede}
