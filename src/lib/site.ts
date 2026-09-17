@@ -4,10 +4,10 @@ export const company = {
   productLong: "Kaliyugaa AGS3",
   tagline: " Operations Automation system ",
   lede: "Specialist handling of customer care, tech support, voice and non-voice work. Live feedback then steers the floor — quality, staffing, and the next playbook.",
-  email: "co@kaliyugaa.com & cto@kaliyugaa.in",
+  email: "co@kaliyugaa.in & cto@kaliyugaa.in",
   phone: "+91 80 6535 5109",
-  phoneHref: "+918065355109",
-  region: "India",
+  phoneHref: "+918065355109"
+  ,region: " India",
 } as const;
 
 export const nav = [
