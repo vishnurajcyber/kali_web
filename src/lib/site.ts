@@ -1,6 +1,6 @@
 export const company = {
-  name: "Kaliyugaa AGS",
-  product: "AGS3",
+  name: "KALIYUGAA AGS",
+  product: "AGS",
   productLong: "Kaliyugaa AGS3",
   tagline: " Operations Automation system ",
   lede: "Specialist handling of customer care, tech support, voice and non-voice work. Live feedback then steers the floor — quality, staffing, and the next playbook.",
