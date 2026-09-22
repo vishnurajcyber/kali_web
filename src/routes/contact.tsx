@@ -68,6 +68,9 @@ function ContactPage() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    // Return early so no submissions can execute while inactive
+    return;
+
     if (!validate() || sending) return;
 
     const record = { ...form, at: new Date().toISOString() };
@@ -192,95 +195,97 @@ function ContactPage() {
               <form
                 onSubmit={onSubmit}
                 noValidate
-                className="rounded-2xl bg-card p-2 shadow-[var(--shadow-lift)]"
+                className="rounded-2xl bg-card p-2 shadow-[var(--shadow-lift)] opacity-60 pointer-events-none select-none"
               >
-                <div className="rounded-xl bg-background p-5 sm:p-8">
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <Field
-                      label="Name"
-                      error={errors.name}
-                      htmlFor="name"
-                    >
-                      <Input
-                        id="name"
-                        autoComplete="name"
-                        value={form.name}
-                        onChange={(e) => update("name", e.target.value)}
-                      />
-                    </Field>
-                    <Field
-                      label="Company"
-                      error={errors.companyName}
-                      htmlFor="company"
-                    >
-                      <Input
-                        id="company"
-                        autoComplete="organization"
-                        value={form.companyName}
-                        onChange={(e) => update("companyName", e.target.value)}
-                      />
-                    </Field>
-                    <Field label="Role" htmlFor="role">
-                      <Input
-                        id="role"
-                        autoComplete="organization-title"
-                        value={form.role}
-                        onChange={(e) => update("role", e.target.value)}
-                      />
-                    </Field>
-                    <Field
-                      label="Work email"
-                      error={errors.email}
-                      htmlFor="email"
-                    >
-                      <Input
-                        id="email"
-                        type="email"
-                        autoComplete="email"
-                        value={form.email}
-                        onChange={(e) => update("email", e.target.value)}
-                      />
-                    </Field>
+                <fieldset disabled className="contents">
+                  <div className="rounded-xl bg-background p-5 sm:p-8">
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field
+                        label="Name"
+                        error={errors.name}
+                        htmlFor="name"
+                      >
+                        <Input
+                          id="name"
+                          autoComplete="name"
+                          value={form.name}
+                          onChange={(e) => update("name", e.target.value)}
+                        />
+                      </Field>
+                      <Field
+                        label="Company"
+                        error={errors.companyName}
+                        htmlFor="company"
+                      >
+                        <Input
+                          id="company"
+                          autoComplete="organization"
+                          value={form.companyName}
+                          onChange={(e) => update("companyName", e.target.value)}
+                        />
+                      </Field>
+                      <Field label="Role" htmlFor="role">
+                        <Input
+                          id="role"
+                          autoComplete="organization-title"
+                          value={form.role}
+                          onChange={(e) => update("role", e.target.value)}
+                        />
+                      </Field>
+                      <Field
+                        label="Work email"
+                        error={errors.email}
+                        htmlFor="email"
+                      >
+                        <Input
+                          id="email"
+                          type="email"
+                          autoComplete="email"
+                          value={form.email}
+                          onChange={(e) => update("email", e.target.value)}
+                        />
+                      </Field>
+                    </div>
+                    <div className="mt-5">
+                      <Label htmlFor="interest">Interest</Label>
+                      <select
+                        id="interest"
+                        value={form.interest}
+                        onChange={(e) => update("interest", e.target.value)}
+                        className="mt-2 flex h-11 w-full rounded-md border border-input bg-secondary px-3 text-sm text-foreground shadow-[var(--shadow-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {interests.map((item) => (
+                          <option key={item} value={item}>
+                            {item}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="mt-5">
+                      <Field
+                        label="What should we look at first?"
+                        error={errors.message}
+                        htmlFor="message"
+                      >
+                        <Textarea
+                          id="message"
+                          rows={6}
+                          value={form.message}
+                          onChange={(e) => update("message", e.target.value)}
+                          placeholder="Queue, volume, systems, and what good looks like in 90 days."
+                        />
+                      </Field>
+                    </div>
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="text-xs text-subtle">
+                        We read every briefing. No automated drip.
+                      </p>
+                      <Button type="submit" size="lg" disabled>
+                        Send briefing request
+                      </Button>
+                    </div>
                   </div>
-                  <div className="mt-5">
-                    <Label htmlFor="interest">Interest</Label>
-                    <select
-                      id="interest"
-                      value={form.interest}
-                      onChange={(e) => update("interest", e.target.value)}
-                      className="mt-2 flex h-11 w-full rounded-md border border-input bg-secondary px-3 text-sm text-foreground shadow-[var(--shadow-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      {interests.map((item) => (
-                        <option key={item} value={item}>
-                          {item}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="mt-5">
-                    <Field
-                      label="What should we look at first?"
-                      error={errors.message}
-                      htmlFor="message"
-                    >
-                      <Textarea
-                        id="message"
-                        rows={6}
-                        value={form.message}
-                        onChange={(e) => update("message", e.target.value)}
-                        placeholder="Queue, volume, systems, and what good looks like in 90 days."
-                      />
-                    </Field>
-                  </div>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-subtle">
-                      We read every briefing. No automated drip.
-                    </p>
-                    <Button type="submit" size="lg" disabled={sending}>
-                      {sending ? "Sending…" : "Send briefing request"}
-                    </Button>
-                  </div>
-                </div>
+                </fieldset>
               </form>
             )}
           </div>
