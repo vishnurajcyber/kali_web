@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { Ags3Console } from "@/components/ags3-console";
 import { CtaBand } from "@/components/home/cta-band";
 import { PageHero } from "@/components/home/page-hero";
 import { Button } from "@/components/ui/button";
-import { layers, metrics, services } from "@/lib/site";
+import { layers, services } from "@/lib/site";
+
+const AGS3_LITE_DEMO_URL = "https://kaliyugaa-ags3-lite.onrender.com/talk";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -13,36 +14,15 @@ function Home() {
     <main>
       <PageHero />
 
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-4">
-          {metrics.map((m, i) => (
-            <div
-              key={m.label}
-              className={
-                i < metrics.length - 1 ? "border-r border-border" : undefined
-              }
-            >
-              <div className="px-5 py-8 sm:px-8">
-                <p className="font-display text-3xl tracking-[var(--tracking-display)] text-foreground sm:text-4xl">
-                  {m.value}
-                </p>
-                <p className="mt-2 text-sm text-foreground">{m.label}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{m.hint}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="border-b border-border py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="font-mono text-xs uppercase tracking-[var(--tracking-label)] text-accent">
-                01 · Product
+                01 · Products
               </p>
               <h2 className="mt-3 font-display text-4xl tracking-[var(--tracking-display)] sm:text-5xl">
-                AGS3 is live on the floor, not in a slide.
+                Two products. One agentic loop.
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
                 Kaliyugaa AGS3 is an AI-automated BPO system. It takes the
@@ -51,15 +31,53 @@ function Home() {
                 contain.
               </p>
             </div>
-            <Button asChild variant="outline">
-              <Link to="/ags3">
-                Product overview
-                <ArrowRight />
-              </Link>
-            </Button>
           </div>
-          <div className="mt-12">
-            <Ags3Console />
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            <article className="rounded-2xl bg-card p-2 shadow-[var(--shadow-border)]">
+              <div className="flex h-full flex-col rounded-xl bg-background px-5 py-6">
+                <p className="font-mono text-xs text-subtle">Flagship</p>
+                <h3 className="mt-4 font-display text-2xl tracking-[var(--tracking-display)]">
+                  AGS3
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  The full AI-automated BPO system: specialist agents across
+                  voice and non-voice, steered by live feedback.
+                </p>
+                <div className="mt-6">
+                  <Button asChild variant="outline">
+                    <Link to="/ags3">
+                      Product overview
+                      <ArrowRight />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </article>
+            <article className="rounded-2xl bg-card p-2 shadow-[var(--shadow-border)]">
+              <div className="flex h-full flex-col rounded-xl bg-background px-5 py-6">
+                <p className="font-mono text-xs text-subtle">New · Web call</p>
+                <h3 className="mt-4 font-display text-2xl tracking-[var(--tracking-display)]">
+                  AGS3 Lite
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  A web-call based version of AGS3 — talk to the agent
+                  straight from your browser, no phone needed. Try the live
+                  demo.
+                </p>
+                <div className="mt-6">
+                  <Button asChild>
+                    <a
+                      href={AGS3_LITE_DEMO_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Try the demo
+                      <ArrowRight />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
