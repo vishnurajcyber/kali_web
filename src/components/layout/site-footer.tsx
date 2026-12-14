@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mark } from "@/components/brand/logo";
-import { company, nav, services } from "@/lib/site";
+import { divisions } from "@/lib/divisions";
+import { company, nav } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -19,7 +20,7 @@ export function SiteFooter() {
             non-voice — steered by the feedback the floor already produces.
           </p>
           <p className="mt-6 font-mono text-xs uppercase tracking-[var(--tracking-label)] text-subtle">
-            {company.city} {company.region}
+            {company.city}, {company.region}
           </p>
         </div>
         <div className="md:col-span-3">
@@ -44,7 +45,7 @@ export function SiteFooter() {
             Operations
           </p>
           <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            {services.map((s) => (
+            {divisions.map((s) => (
               <li key={s.id}>
                 <Link
                   to="/services"
