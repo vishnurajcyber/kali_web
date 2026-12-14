@@ -3,9 +3,9 @@ import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/home/cta-band";
 import { PageHero } from "@/components/home/page-hero";
 import { Button } from "@/components/ui/button";
-import { layers, services } from "@/lib/site";
-
-const AGS3_LITE_DEMO_URL = "https://kaliyugaa-ags3-lite.onrender.com/talk";
+import { ComingSoon } from "@/components/home/coming-soon";
+import { AGS3_LITE_DEMO_URL, divisions } from "@/lib/divisions";
+import { layers } from "@/lib/site";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -88,10 +88,10 @@ function Home() {
             02 · Operations
           </p>
           <h2 className="mt-3 max-w-2xl font-display text-4xl tracking-[var(--tracking-display)] sm:text-5xl">
-            Six lines. One agentic loop.
+            Four divisions. One agentic loop.
           </h2>
           <div className="mt-12 divide-y divide-border border-y border-border">
-            {services.map((s) => (
+            {divisions.map((s) => (
               <Link
                 key={s.id}
                 to="/services"
@@ -171,7 +171,7 @@ function Home() {
             <div className="mt-8">
               <Button asChild variant="outline">
                 <Link to="/services">
-                  See the service lines
+                  See the divisions
                   <ArrowRight />
                 </Link>
               </Button>
@@ -179,6 +179,8 @@ function Home() {
           </div>
         </div>
       </section>
+
+      <ComingSoon />
 
       <CtaBand />
     </main>
