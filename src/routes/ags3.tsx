@@ -8,7 +8,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { company, faqs, layers } from "@/lib/site";
+import { AGS3_LITE_DEMO_URL } from "@/lib/divisions";
+import { faqs, layers } from "@/lib/site";
 
 export const Route = createFileRoute("/ags3")({
   component: Ags3Page,
@@ -68,10 +69,10 @@ function Ags3Page() {
         />
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <p className="font-mono text-xs uppercase tracking-[var(--tracking-label)] text-accent">
-            New launch 
+            First product
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-5xl tracking-[var(--tracking-display)] sm:text-6xl md:text-7xl">
-            AGS3 <br /> The AI-Automated BPO system
+            AGS3 — the AI-automated BPO system.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Specialist agents handle the work. Humans take the exceptions.
@@ -86,19 +87,20 @@ function Ags3Page() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link to="/services">Service lines</Link>
+              <Link to="/services">Our divisions</Link>
             </Button>
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
-            Or hear it work now — call{" "}
+            Or try the demo now —{" "}
             <a
-              href={`tel:${company.phoneHref}`}
+              href={AGS3_LITE_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-foreground underline-offset-4 hover:underline"
             >
-              {company.phone}
-            </a>{" "}
-            for the live AGS3 voice agent, our working experience of the
-            product.
+              AGS3 Lite, a web call from your browser
+            </a>
+            .
           </p>
         </div>
       </section>
