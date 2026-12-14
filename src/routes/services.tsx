@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/home/cta-band";
 import { Button } from "@/components/ui/button";
-import { services } from "@/lib/site";
+import { ComingSoon } from "@/components/home/coming-soon";
+import { divisions } from "@/lib/divisions";
 
 export const Route = createFileRoute("/services")({
   component: ServicesPage,
@@ -12,36 +13,28 @@ export const Route = createFileRoute("/services")({
       {
         name: "description",
         content:
-          "Customer care, BPO, tech and IT support, voice, non-voice, and market analysis — run through Kaliyugaa AGS3.",
+          "BPO automation operation, automated IT / tech support, marketing and business analysis, and analysis improvement — run through Kaliyugaa AGS3.",
       },
     ],
   }),
 });
 
 const IMAGES: Record<string, { src: string; alt: string }> = {
-  "customer-care": {
+  "bpo-automation": {
     src: "/images/voice.jpg",
-    alt: "Specialist on a customer-care voice channel.",
+    alt: "Operations floor running voice and non-voice queues.",
   },
-  bpo: {
-    src: "/images/analysis.jpg",
-    alt: "Back-office desk with case work in progress.",
-  },
-  "tech-it": {
+  "it-support": {
     src: "/images/tech.jpg",
-    alt: "Server corridor used for tech and IT operations.",
+    alt: "Server corridor used for IT and tech operations.",
   },
-  voice: {
-    src: "/images/hero.jpg",
-    alt: "Night operations floor running live voice.",
-  },
-  "non-voice": {
-    src: "/images/ags3.jpg",
-    alt: "Glass planes standing in for digital non-voice queues.",
-  },
-  "market-analysis": {
+  "business-analysis": {
     src: "/images/analysis.jpg",
-    alt: "Desk used for feedback and market analysis.",
+    alt: "Desk used for marketing and business analysis.",
+  },
+  "analysis-improvement": {
+    src: "/images/ags3.jpg",
+    alt: "Glass planes standing in for the feedback loop.",
   },
 };
 
@@ -58,13 +51,13 @@ function ServicesPage() {
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Kaliyugaa does not staff a floor and hope the numbers move. Each
-            line below is executed by AGS3 — specialist agents, human
+            division below is executed by AGS3 — specialist agents, human
             exceptions, and a steering loop from live feedback.
           </p>
         </div>
       </section>
 
-      {services.map((s, i) => {
+      {divisions.map((s, i) => {
         const image = IMAGES[s.id];
         const reverse = i % 2 === 1;
         return (
@@ -113,8 +106,8 @@ function ServicesPage() {
       <section className="border-b border-border py-16">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="max-w-md text-muted-foreground">
-            Agentic optimization is not a seventh brochure. It is how all six
-            lines improve after the first week.
+            Analysis improvement is not a side brochure. It is how every
+            division gets better after the first week.
           </p>
           <Button asChild variant="outline">
             <Link to="/ags3">
@@ -124,6 +117,8 @@ function ServicesPage() {
           </Button>
         </div>
       </section>
+
+      <ComingSoon />
 
       <CtaBand />
     </main>
