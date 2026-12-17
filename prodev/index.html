@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaliyugaa ProDevs — One thread, from idea to shipped</title>
+<meta name="description" content="Kaliyugaa ProDevs is an end-to-end engineering, research and execution studio: projects, journal papers, pitch decks, deployment and line-by-line walkthroughs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#FF3A26;--w:#F5F5F5;--h:#222;--m:rgba(245,245,245,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000}
+body{background:#000;color:var(--w);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.04em}
+.idx{color:var(--r)}
+#gl,#th2d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#th2d{display:none}#th2d path{filter:drop-shadow(0 0 6px #FF3A26)}
+main{position:relative;z-index:1}
+section{padding:16vh 6vw;position:relative}
+:focus-visible{outline:2px solid var(--r);outline-offset:4px}
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 6vw 18px;gap:12px}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:17px;display:flex;gap:8px;align-items:center}.brand i{width:9px;height:9px;background:var(--r);border-radius:50%;box-shadow:0 0 12px var(--r)}
+.brand span{color:var(--m);font-weight:400}
+.bar .r{display:flex;gap:14px;align-items:center}
+.tg{background:none;border:0;cursor:pointer;color:var(--m)}.tg:hover{color:var(--w)}
+.go{background:#000;border:1px solid var(--r);color:var(--r);padding:10px 14px;cursor:pointer;animation:pl 2s infinite}
+.go:hover{background:var(--r);color:#000}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(255,58,38,.5)}70%,100%{box-shadow:0 0 0 12px rgba(255,58,38,0)}}
+.calm *{animation:none!important}
+@media(max-width:560px){.brand span,.tg{display:none}}
+/* type */
+.mk{overflow:hidden;display:block}.mk>span{display:block}
+.disp{font-weight:700;text-transform:uppercase;letter-spacing:-.05em;line-height:.9}
+h1.disp{font-size:clamp(46px,11.5vw,176px)}
+h2.disp{font-size:clamp(36px,7vw,108px)}
+.lbl{display:block;margin-bottom:28px}
+.sub{max-width:520px;color:var(--m);font-size:clamp(16px,1.5vw,19px);margin-top:34px}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh}
+.hero .sub strong{color:var(--w);font-weight:500}
+.scroll{position:absolute;right:6vw;bottom:12vh;writing-mode:vertical-rl;color:var(--m)}
+/* who */
+.sw{margin-top:12vh}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--h)}
+.t{background:none;border:0;border-top:2px solid transparent;margin-top:-1px;text-align:left;padding:22px 18px 22px 0;cursor:pointer;color:var(--m);transition:color .25s,border-color .25s}
+.t b{display:block;font-size:clamp(18px,2.2vw,30px);font-weight:500;letter-spacing:-.03em;color:inherit;margin-top:8px}
+.t[aria-selected=true]{color:var(--w);border-top-color:var(--r)}.t[aria-selected=true] .mono{color:var(--r)}
+.dt{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;padding-top:40px;border-top:1px solid var(--h);min-height:240px}
+.dt p{font-size:clamp(20px,2.4vw,32px);letter-spacing:-.03em;line-height:1.2;max-width:620px}
+.dt ul{list-style:none}.dt li{padding:12px 0;border-bottom:1px solid var(--h);display:flex;gap:14px}.dt li:before{content:'//';color:var(--r);font-family:'JetBrains Mono',monospace;font-size:12px;padding-top:4px}
+@media(max-width:760px){.tabs{grid-template-columns:1fr 1fr}.dt{grid-template-columns:1fr}}
+/* caps */
+.caps{min-height:230vh}
+.cg{display:grid;grid-template-columns:1fr 1fr;column-gap:26vw;row-gap:22vh;margin-top:14vh}
+.pn{background:rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--h);padding:28px;transition:border-color .3s,transform .3s}
+.pn:hover{border-color:var(--r);transform:translateY(-6px)}
+.pn:nth-child(even){margin-top:20vh}
+.pn h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.03em;line-height:1.1;margin:14px 0}
+.pn p{color:var(--m);font-size:15px}
+.pn .tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}.pn .tags span{border:1px solid var(--h);padding:4px 9px;color:var(--m)}
+@media(max-width:800px){.cg{grid-template-columns:1fr;row-gap:24px}.pn:nth-child(even){margin-top:0}.caps{min-height:0}}
+/* process */
+.proc{height:340vh;padding:0}
+.stk{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.stk header{padding:0 6vw 8vh}
+.rail{position:absolute;left:6vw;right:6vw;top:58%;height:1px;background:var(--h)}
+.rail i{display:block;height:2px;margin-top:-.5px;background:var(--r);box-shadow:0 0 14px var(--r);transform-origin:left;transform:scaleX(0)}
+.trk{display:flex;gap:6vw;padding:0 6vw;width:max-content;will-change:transform}
+.st{flex:0 0 min(78vw,460px);padding-top:56px;border-top:0}
+.st h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;line-height:1;margin:14px 0 12px}
+.st p{color:var(--m);max-width:400px}
+.st .mono.k{display:inline-block;margin-top:16px;border:1px solid var(--h);padding:4px 9px}
+/* contact */
+.ct{min-height:100vh;padding-bottom:6vh}
+.term{margin-top:8vh;border:1px solid var(--h);background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:860px}
+.th{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--h);color:var(--m)}
+form{padding:22px 18px;display:grid;gap:4px}
+.ln{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--h)}
+.ln label{color:var(--r);padding-top:9px}
+.ln input,.ln select,.ln textarea{background:transparent;border:0;padding:8px 0;width:100%;font-family:'JetBrains Mono',monospace;font-size:14px;border-radius:0}
+.ln select{appearance:none;-webkit-appearance:none;cursor:pointer}.ln select option{background:#000}
+.ln textarea{min-height:96px;resize:vertical}
+.ln input:focus,.ln select:focus,.ln textarea:focus{outline:0;box-shadow:0 1px 0 0 var(--r)}
+.ln ::placeholder{color:rgba(245,245,245,.3)}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
+.b{padding:14px 20px;border:1px solid var(--r);background:var(--r);color:#000;cursor:pointer;font-weight:500;display:inline-block}
+.b.o{background:transparent;color:var(--r)}.b:hover{background:var(--w);border-color:var(--w);color:#000}
+#msg{margin-top:14px;color:var(--m);min-height:20px}
+@media(max-width:560px){.ln{grid-template-columns:1fr;gap:0}.ln label{padding-top:0}}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:10vh;padding-top:20px;border-top:1px solid var(--h);color:var(--m)}
+footer a:hover{color:var(--r)}
+/* hud */
+.ch{position:fixed;left:6vw;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:30;color:var(--m)}.ch b{color:var(--w);font-weight:500}
+.hud{position:fixed;right:6vw;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:30;color:var(--m);pointer-events:none}
+@media(max-width:560px){.hud{display:none}}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--r);z-index:99;pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s;border:1px solid transparent;display:none}
+#cur.big{width:44px;height:44px;margin:-22px 0 0 -22px;background:transparent;border-color:var(--r)}
+@media(pointer:fine){#cur{display:block}body,button,a,select{cursor:none}}
+@media(prefers-reduced-motion:reduce){.go{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<svg id="th2d" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true"><path id="tp" d="M50 0 C95 140,5 300,50 460 S95 760,50 1000" pathLength="1" fill="none" stroke="#FF3A26" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+<div id="cur"></div>
+
+<div class="bar">
+  <a href="#s1" class="brand" data-go><i></i>KALIYUGAA <span>/ PRODEVS</span></a>
+  <div class="r mono">
+    <button class="tg mono" id="mo" aria-pressed="true">MOTION: ON</button>
+    <button class="go mono" data-go="#s5">[ START A PROJECT ]</button>
+  </div>
+</div>
+<div class="ch mono" aria-live="off"><b id="cn">01</b> / 05 &nbsp;<span id="cl">THE SIGNAL</span></div>
+<div class="hud mono">X <span id="hx">0.0</span> &nbsp;Y <span id="hy">0.0</span> &nbsp;Z <span id="hz">12.0</span></div>
+
+<main>
+<section class="hero" id="s1" data-n="01" data-l="THE SIGNAL">
+  <span class="lbl mono"><span class="idx">01 //</span> THE SIGNAL</span>
+  <h1 class="disp" aria-label="One thread. From idea to shipped.">
+    <span class="mk"><span data-d="0">One thread.</span></span>
+    <span class="mk"><span data-d=".12">From idea</span></span>
+    <span class="mk"><span data-d=".24">to shipped.</span></span>
+  </h1>
+  <p class="sub fd" data-d=".5"><strong>Kaliyugaa ProDevs</strong> is an end-to-end engineering, research and execution studio. We design it, build it, write it up, deploy it, and explain every line to you.</p>
+  <span class="scroll mono">SCROLL TO FOLLOW THE THREAD</span>
+</section>
+
+<section id="s2" data-n="02" data-l="WHO WE BUILD FOR">
+  <span class="lbl mono"><span class="idx">02 //</span> WHO WE BUILD FOR</span>
+  <h2 class="disp"><span class="mk"><span>Templates are dead.</span></span><span class="mk"><span data-d=".1">We build real systems.</span></span></h2>
+  <div class="sw fd">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="dt" id="dt" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="caps" id="s3" data-n="03" data-l="CAPABILITIES">
+  <span class="lbl mono"><span class="idx">03 //</span> CAPABILITIES</span>
+  <h2 class="disp"><span class="mk"><span>Four ways in.</span></span><span class="mk"><span data-d=".1">One system out.</span></span></h2>
+  <div class="cg">
+    <article class="pn fd"><span class="mono idx">3.1</span><h3>End-to-end project development</h3><p>From requirements to running software. Production-grade code, tested and commented, with a clean repository.</p><div class="tags mono"><span>Web</span><span>Mobile</span><span>AI/ML</span><span>IoT</span><span>Cloud</span><span>Web3</span></div></article>
+    <article class="pn fd" data-d=".1"><span class="mono idx">3.2</span><h3>Journal papers &amp; research</h3><p>Manuscripts for IEEE, Springer and Elsevier venues, with the implementation behind them and original, plagiarism-free writing.</p><div class="tags mono"><span>Manuscripts</span><span>Implementation</span><span>Formatting</span></div></article>
+    <article class="pn fd"><span class="mono idx">3.3</span><h3>Presentations &amp; pitch decks</h3><p>High-impact PPTs, investor decks, architecture diagrams, SRS documents and project reports your reviewers will actually finish reading.</p><div class="tags mono"><span>PPT</span><span>Pitch decks</span><span>SRS</span><span>Reports</span></div></article>
+    <article class="pn fd" data-d=".1"><span class="mono idx">3.4</span><h3>Deployment &amp; 1-on-1 walkthroughs</h3><p>Live cloud hosting, GitHub handoff, and a line-by-line code session so you can explain, defend and extend what you own.</p><div class="tags mono"><span>Hosting</span><span>GitHub</span><span>Mentorship</span></div></article>
+  </div>
+</section>
+
+<section class="proc" id="s4" data-n="04" data-l="SHIPPED">
+  <div class="stk">
+    <header><span class="lbl mono" style="margin-bottom:20px"><span class="idx">04 //</span> SHIPPED — RIDING THE THREAD</span>
+    <h2 class="disp">From brief to handover.</h2></header>
+    <div class="rail"><i id="rf"></i></div>
+    <div class="trk" id="trk">
+      <div class="st"><span class="mono idx">01 //</span><h3>Brief</h3><p>Tell us the idea, the deadline and any college, journal or investor guidelines. Rough notes are fine.</p><span class="mono k">DAY 0</span></div>
+      <div class="st"><span class="mono idx">02 //</span><h3>Architecture &amp; quote</h3><p>You get the system design, tech stack, milestones and a fixed price, typically within 24 hours.</p><span class="mono k">DAY 1</span></div>
+      <div class="st"><span class="mono idx">03 //</span><h3>Build &amp; iterate</h3><p>We ship in milestones. You review working builds and request changes before anything is final.</p><span class="mono k">WEEK 1 → N</span></div>
+      <div class="st"><span class="mono idx">04 //</span><h3>Deploy, document &amp; explain</h3><p>Live hosting, GitHub handoff, the report and deck, then a 1-on-1 session where we walk through every line.</p><span class="mono k">HANDOVER</span></div>
+      <div style="flex:0 0 8vw"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ct" id="s5" data-n="05" data-l="WHAT'S NEXT">
+  <span class="lbl mono"><span class="idx">05 //</span> WHAT'S NEXT</span>
+  <h2 class="disp"><span class="mk"><span>Tell us what</span></span><span class="mk"><span data-d=".1">to build.</span></span></h2>
+  <p class="sub fd">Send the brief by email, or fill the full project form. Either way you hear back with scope and a fixed quote.</p>
+  <div class="term fd">
+    <div class="th mono"><span>kaliyugaa@prodevs:~$ new-project</span><span>cto@kaliyugaa.in</span></div>
+    <form id="f">
+      <div class="ln"><label class="mono" for="n">name</label><input id="n" name="name" required autocomplete="name" placeholder="Your full name"></div>
+      <div class="ln"><label class="mono" for="e">email</label><input id="e" name="email" type="email" required autocomplete="email" placeholder="you@domain.com"></div>
+      <div class="ln"><label class="mono" for="t">client_type</label><select id="t" name="type" required><option value="">Select…</option><option>Student</option><option>Professional</option><option>Startup / Business</option><option>Researcher / Other</option></select></div>
+      <div class="ln"><label class="mono" for="s">service</label><select id="s" name="service" required><option value="">Select…</option><option>End-to-end project development</option><option>Journal paper &amp; research</option><option>Presentation / pitch deck / SRS</option><option>Deployment &amp; 1-on-1 walkthrough</option><option>Not sure yet</option></select></div>
+      <div class="ln"><label class="mono" for="b">brief</label><textarea id="b" name="brief" required placeholder="What should we build? Add your deadline and any guidelines."></textarea></div>
+      <div class="act mono"><button class="b" type="submit">[ SEND BY EMAIL ]</button><a class="b o" href="https://forms.gle/cCmVftE8vsER1yYD8" target="_blank" rel="noopener">[ OPEN PROJECT FORM ]</a></div>
+      <div id="msg" class="mono" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+  <footer class="mono"><a href="mailto:cto@kaliyugaa.in">cto@kaliyugaa.in</a><span>prodev.kaliyugaa.in</span><span>© <span id="yr"></span> Kaliyugaa ProDevs</span></footer>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#yr').textContent=new Date().getFullYear();
+let calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const moBtn=$('#mo');
+function setCalm(v){calm=v;document.body.classList.toggle('calm',v);moBtn.textContent='MOTION: '+(v?'OFF':'ON');moBtn.setAttribute('aria-pressed',!v)}
+moBtn.onclick=()=>setCalm(!calm);setCalm(calm);
+
+/* audiences */
+const A=[['Students','Capstones that survive the viva.','Final-year capstones, mini-projects and thesis work, built around your syllabus and guide’s rubric.',['Final-year capstones and mini-projects','AI/ML and full-stack builds','Thesis and project report in your format','Viva prep and likely questions']],
+['Professionals','Automate the work. Prove the skill.','Practical builds for people with a job and no spare weekends.',['Workflow automation and internal tools','Portfolio projects for your next role','Upskilling prototypes in a new stack','Executive decks and technical talks']],
+['Startups','Production MVPs, not demos.','Scalable products and the story investors need to hear.',['Production MVPs, web and mobile','AI/ML and API integrations','Investor pitch decks','Cloud deployment and team handoff']],
+['Researchers & Others','From experiment to publication.','Rigorous writing and working implementations that reviewers take seriously.',['IEEE, Springer and Elsevier manuscripts','Literature reviews and gap analysis','Implementation, plots and results','Custom R&D and technical consulting']]];
+$('#tabs').innerHTML=A.map((a,i)=>`<button class="t" role="tab" aria-selected="${i==0}" data-i="${i}"><span class="mono">0${i+1}</span><b>${a[0]}</b></button>`).join('');
+function showA(i){$$('.t').forEach((t,j)=>t.setAttribute('aria-selected',i==j));const a=A[i];const d=$('#dt');d.innerHTML=`<div><p>${a[1]}</p><p style="font-size:16px;color:var(--m);margin-top:16px;letter-spacing:0;line-height:1.5">${a[2]}</p></div><ul>${a[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;if(!calm)gsap.from(d.children,{opacity:0,y:14,duration:.5,stagger:.08,ease:'power2.out'})}
+$$('.t').forEach(t=>{t.onclick=()=>showA(+t.dataset.i);t.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches)showA(+t.dataset.i)}});
+showA(0);
+
+/* mail form */
+$('#f').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+const body=`Name: ${d.name}\nEmail: ${d.email}\nClient type: ${d.type}\nService: ${d.service}\n\nBrief:\n${d.brief}`;
+location.href=`mailto:cto@kaliyugaa.in?subject=${encodeURIComponent('[Kaliyugaa ProDevs] '+d.service+' — '+d.name)}&body=${encodeURIComponent(body)}`;
+$('#msg').textContent='OK: opening your mail app. If nothing opens, write to cto@kaliyugaa.in or use the project form.'});
+
+/* smooth scroll + gsap */
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({lerp:.09});
+lenis.on('scroll',ScrollTrigger.update);
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(b.dataset.go&&b.dataset.go!==''?b.dataset.go:b.getAttribute('href'))}));
+
+/* reveals */
+$$('.mk>span').forEach(s=>gsap.fromTo(s,{yPercent:108},{yPercent:0,duration:1.2,ease:'expo.out',delay:+(s.dataset.d||0),scrollTrigger:{trigger:s.parentNode,start:'top 92%',once:true}}));
+$$('.fd').forEach(el=>gsap.fromTo(el,{opacity:0,y:36},{opacity:1,y:0,duration:1,ease:'power3.out',delay:+(el.dataset.d||0),scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+
+/* horizontal process */
+const proc=$('#s4'),trk=$('#trk'),rf=$('#rf');
+gsap.to(trk,{x:()=>-(trk.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:proc,start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true,onUpdate:s=>{rf.style.transform=`scaleX(${s.progress})`}}});
+
+/* cursor */
+const cur=$('#cur');let mx=0,my=0;
+addEventListener('mousemove',e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,input,select,textarea,.pn')));
+
+/* scroll → chapters + anchors */
+const secs=$$('main>section');let ys=[0],maxS=1;
+function measure(){maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);ys=[...secs.map(s=>s.offsetTop),maxS]}
+function chapter(){const y=scrollY+innerHeight*.5;let i=0;secs.forEach((s,k)=>{if(y>=s.offsetTop)i=k});const s=secs[i];$('#cn').textContent=s.dataset.n;$('#cl').textContent=s.dataset.l}
+
+/* 3D thread */
+const ok=innerWidth>=768&&(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl')||c.getContext('webgl2'))}catch(e){return false}})()&&window.THREE;
+let tM=.5,curve,ts=[0,0,0,0,0,1],tick3d=()=>{},ct=0;
+function tFor(y){for(let i=0;i<ys.length-1;i++){if(y<=ys[i+1]){const d=ys[i+1]-ys[i]||1;return ts[i]+(ts[i+1]-ts[i])*Math.max(0,(y-ys[i])/d)}}return 1}
+function setTs(){ts=[0,tM*.45,tM-.08,tM+.12,(tM+.13+1)/2,1]}
+if(ok){
+  const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);
+  const S=new THREE.Scene();S.background=new THREE.Color(0x000000);S.fog=new THREE.FogExp2(0x000000,.017);
+  const C=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,300);
+  const M=new THREE.Vector3(0,0,-52);
+  curve=new THREE.CatmullRomCurve3([[0,0,12],[2.5,1,0],[-3,-1.2,-14],[1.5,2,-26],[6,0,-38],[9,1,-52],[3,-1,-65],[-6,1,-62],[-9,0,-76],[-3,-1.5,-90],[2,.5,-102],[0,0,-118]].map(a=>new THREE.Vector3(...a)));
+  [[.07,1,1,0],[.32,.14,1,1],[1,.05,1,1]].forEach(([r,o,_,add])=>{S.add(new THREE.Mesh(new THREE.TubeGeometry(curve,700,r,8,false),new THREE.MeshBasicMaterial({color:0xFF3A26,transparent:o<1,opacity:o,blending:add?THREE.AdditiveBlending:THREE.NormalBlending,depthWrite:false})))});
+  let best=9e9;for(let i=0;i<=400;i++){const d=curve.getPointAt(i/400).distanceTo(M);if(d<best){best=d;tM=i/400}}
+  const arts=[];
+  const wire=(g,col,op,pos,sp)=>{const m=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));m.position.copy(pos);m.userData.s=sp;S.add(m);arts.push(m);return m};
+  const at=(t,x,y)=>curve.getPointAt(t).add(new THREE.Vector3(x,y,0));
+  wire(new THREE.IcosahedronGeometry(2.2,1),0xF5F5F5,.5,at(.07,4.5,1),[.2,.3]);
+  wire(new THREE.OctahedronGeometry(2.2),0xF5F5F5,.5,at(.2,-4.5,-.5),[.3,.2]);
+  wire(new THREE.BoxGeometry(2.4,7.5,2.4),0xFF3A26,.95,M,[0,.25]);
+  wire(new THREE.BoxGeometry(1.2,4,1.2),0xF5F5F5,.6,M,[0,-.5]);
+  wire(new THREE.TorusGeometry(4.6,.02,6,90),0xF5F5F5,.4,M,[.15,.1]).rotation.x=1.2;
+  wire(new THREE.TorusKnotGeometry(1.5,.38,70,8),0xF5F5F5,.45,at(Math.min(tM+.2,.95),5,0),[.2,.35]);
+  wire(new THREE.DodecahedronGeometry(2),0xF5F5F5,.5,at(.9,-4,1),[.25,.2]);
+  const N=1800,p=new Float32Array(N*3);for(let i=0;i<N;i++){p[i*3]=(Math.random()-.5)*90;p[i*3+1]=(Math.random()-.5)*50;p[i*3+2]=20-Math.random()*150}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(p,3));
+  S.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xF5F5F5,size:.09,transparent:true,opacity:.6})));
+  const look=new THREE.Vector3();
+  tick3d=dt=>{
+    const k=calm?1:.07;ct+=(tFor(scrollY)-ct)*k;
+    const p0=curve.getPointAt(Math.min(ct,1)),a=curve.getPointAt(Math.min(ct+.025,1));
+    const w=Math.max(0,1-Math.abs(ct-tM)/.16),ww=w*w*(3-2*w);
+    C.position.set(p0.x+(calm?0:mx*.5),p0.y+.35+(calm?0:-my*.3),p0.z);
+    look.lerpVectors(a,M,ww*.9);C.lookAt(look);
+    if(!calm)arts.forEach(m=>{m.rotation.x+=m.userData.s[0]*dt;m.rotation.y+=m.userData.s[1]*dt});
+    R.render(S,C);
+    $('#hx').textContent=C.position.x.toFixed(1);$('#hy').textContent=C.position.y.toFixed(1);$('#hz').textContent=C.position.z.toFixed(1);
+  };
+  addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
+}else{
+  $('#gl').style.display='none';$('#th2d').style.display='block';
+  const tp=$('#tp');tick3d=()=>{const pr=Math.min(1,scrollY/maxS);tp.setAttribute('stroke-dashoffset',1-Math.max(.04,pr));$('#hz').textContent=''};
+}
+setTs();
+function boot(){measure();setTs();ScrollTrigger.refresh()}
+addEventListener('load',boot);addEventListener('resize',()=>{measure();setTs()});
+measure();
+let last=performance.now();
+gsap.ticker.add(time=>{lenis.raf(time*1000);const now=performance.now(),dt=Math.min((now-last)/1000,.05);last=now;chapter();tick3d(dt)});
+gsap.ticker.lagSmoothing(0);
+</script>
+</body>
+</html>
